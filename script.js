@@ -1,7 +1,7 @@
 function createGrid(x , y){
     const gridContainer = document.querySelector(".container");
-    for(let i = 0; i < x; i++){
-        for(let j = 0; j < y; j++){        
+    for(let i = 1; i <= x; i++){
+        for(let j = 1; j <= y; j++){        
             const gridSquares = document.createElement("div");
             gridSquares.className = (i + "," + j);
             gridSquares.id = "gridSquares";
