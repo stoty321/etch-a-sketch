@@ -3,7 +3,7 @@ function createGrid(x , y){
     for(let i = 0; i < x; i++){
         for(let j = 0; j < y; j++){        
             const gridSquares = document.createElement("div");
-            gridSquares.className = (x + "," + y);
+            gridSquares.className = (i + "," + j);
             gridSquares.id = "gridSquares";
             gridContainer.appendChild(gridSquares);            
         }
@@ -35,8 +35,6 @@ btnGridSize.addEventListener("click", () =>{
     let y = Number(prompt("choose how many colloms of Sqares between 1 and 100", 16));
     createGrid(x, y);
 });
-
-
 
 changeSquareColorMouseOver();
 
