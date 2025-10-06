@@ -23,13 +23,21 @@ function changeSquareColorMouseOver() {
     const gridSquares = document.querySelectorAll("#gridSquares");
 
     gridSquares.forEach((square) => {
+        let opacity = 0.1;
         square.addEventListener("mouseover", () => {
             let r = getRGBValue();
             let g = getRGBValue();
             let b = getRGBValue();
-
+            
             square.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+            square.style.opacity = `${opacity}`;
+            
+            if (opacity <= 1){
+                opacity += 0.1;
+            }
         });
+
+        
     });
 }
 
