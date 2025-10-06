@@ -1,19 +1,22 @@
 function createGrid(x , y){
     const gridContainer = document.querySelector(".container");
+
     const containerHeight = gridContainer.clientHeight;
     const containerWidth = gridContainer.clientWidth;
+
     for(let i = 1; i <= x; i++){
         for(let j = 1; j <= y; j++){        
             const gridSquares = document.createElement("div");
-            gridSquares.className = (i + "," + j);
             gridSquares.id = "gridSquares";
+
             gridSquares.style.height = `${containerHeight/y}px`;
             gridSquares.style.width = `${containerWidth/x}px`;
+
             gridContainer.appendChild(gridSquares);            
         }
     }
-    changeSquareColorMouseOver();
-    
+
+    changeSquareColorMouseOver();   
 }
 
 function changeSquareColorMouseOver() {
