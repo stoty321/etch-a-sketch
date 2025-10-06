@@ -12,6 +12,7 @@ function createGrid(x , y){
             gridContainer.appendChild(gridSquares);            
         }
     }
+    changeSquareColorMouseOver();
     
 }
 
@@ -39,6 +40,3 @@ btnGridSize.addEventListener("click", () =>{
     let y = Number(prompt("choose how many colloms of Sqares between 1 and 100", 16));
     createGrid(x, y);
 });
-
-changeSquareColorMouseOver();
-
