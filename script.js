@@ -1,5 +1,4 @@
 function createGrid(x , y){
-
     const containerHeight = container.clientHeight;
     const containerWidth = container.clientWidth;
 
@@ -14,7 +13,6 @@ function createGrid(x , y){
             container.appendChild(gridSquares);            
         }
     }
-
     changeSquareColorMouseOver();   
 }
 
@@ -34,9 +32,7 @@ function changeSquareColorMouseOver() {
             if (opacity < 1){
                 opacity += 0.1;
             }
-        });
-
-        
+        });        
     });
 }
 
@@ -64,8 +60,8 @@ btnGridSize.addEventListener("click", () =>{
     let y = Number(prompt("choose how many columns of squares between 1 and 100", 16));
 
     if (
-        Number.isInteger(x) && x <= 100 && x > 0 &&
-        Number.isInteger(y) && y <= 100 && y > 0
+        x <= 100 && x > 0 &&
+        y <= 100 && y > 0
     ){
         createGrid(x, y);
     }else{
