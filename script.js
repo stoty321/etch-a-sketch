@@ -44,15 +44,20 @@ btnGridSize.className = "btnGridSize"
 btnGridSize.textContent = "Choose Grid Size"
 
 btnGridSize.addEventListener("click", () =>{
+    const gridSquares = document.querySelectorAll("#gridSquares");
+
+    gridSquares.forEach((square) => {
+        square.remove();
+    });
+
     let x = Number(prompt("choose how many rows of squares between 1 and 100", 16));
     let y = Number(prompt("choose how many colloms of Sqares between 1 and 100", 16));
 
-    if (x <= 100 && y <= 100
-        && x > 0 && y > 0
+    if (   x <= 100 && x > 0
+        && y <= 100 && y > 0
     ){
         createGrid(x, y);
     }else{
         alert("Please enter a value between 1 and 100")
     }
-    
 });
