@@ -11,5 +11,16 @@ function createGrid(){
     
 }
 
+function changeSquareColorMouseOver() {
+    const gridSquares = document.querySelectorAll("#gridSquares");
+
+    gridSquares.forEach((square) => {
+        square.addEventListener("mouseover", () => {
+            square.style.backgroundColor = "black";
+        });
+    });
+}
+
 createGrid();
+changeSquareColorMouseOver();
 
