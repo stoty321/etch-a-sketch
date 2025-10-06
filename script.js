@@ -1,18 +1,17 @@
 function createGrid(x , y){
-    const gridContainer = document.querySelector(".container");
 
-    const containerHeight = gridContainer.clientHeight;
-    const containerWidth = gridContainer.clientWidth;
+    const containerHeight = container.clientHeight;
+    const containerWidth = container.clientWidth;
 
     for(let i = 1; i <= x; i++){
         for(let j = 1; j <= y; j++){        
             const gridSquares = document.createElement("div");
-            gridSquares.id = "gridSquares";
+            gridSquares.className = "gridSquares";
 
             gridSquares.style.height = `${containerHeight/y}px`;
             gridSquares.style.width = `${containerWidth/x}px`;
 
-            gridContainer.appendChild(gridSquares);            
+            container.appendChild(gridSquares);            
         }
     }
 
@@ -20,7 +19,7 @@ function createGrid(x , y){
 }
 
 function changeSquareColorMouseOver() {
-    const gridSquares = document.querySelectorAll("#gridSquares");
+    const gridSquares = document.querySelectorAll(".gridSquares");
 
     gridSquares.forEach((square) => {
         let opacity = 0.1;
@@ -32,7 +31,7 @@ function changeSquareColorMouseOver() {
             square.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
             square.style.opacity = `${opacity}`;
             
-            if (opacity <= 1){
+            if (opacity < 1){
                 opacity += 0.1;
             }
         });
@@ -55,17 +54,18 @@ btnGridSize.className = "btnGridSize"
 btnGridSize.textContent = "Choose Grid Size"
 
 btnGridSize.addEventListener("click", () =>{
-    const gridSquares = document.querySelectorAll("#gridSquares");
+    const gridSquares = document.querySelectorAll(".gridSquares");
 
     gridSquares.forEach((square) => {
         square.remove();
     });
 
     let x = Number(prompt("choose how many rows of squares between 1 and 100", 16));
-    let y = Number(prompt("choose how many colloms of Sqares between 1 and 100", 16));
+    let y = Number(prompt("choose how many columns of squares between 1 and 100", 16));
 
-    if (   x <= 100 && x > 0
-        && y <= 100 && y > 0
+    if (
+        Number.isInteger(x) && x <= 100 && x > 0 &&
+        Number.isInteger(y) && y <= 100 && y > 0
     ){
         createGrid(x, y);
     }else{
