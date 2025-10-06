@@ -21,9 +21,17 @@ function changeSquareColorMouseOver() {
 
     gridSquares.forEach((square) => {
         square.addEventListener("mouseover", () => {
-            square.style.backgroundColor = "black";
+            let r = getRGBValue();
+            let g = getRGBValue();
+            let b = getRGBValue();
+
+            square.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
         });
     });
+}
+
+function getRGBValue(){
+    return Math.floor(Math.random() * 255);
 }
 
 const container = document.querySelector(".container");
