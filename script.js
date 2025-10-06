@@ -1,7 +1,7 @@
-function createGrid(){
+function createGrid(x , y){
     const gridContainer = document.querySelector(".container");
-    for(let x = 0; x < 16; x++){
-        for(let y = 0; y < 16; y++){        
+    for(let i = 0; i < x; i++){
+        for(let j = 0; j < y; j++){        
             const gridSquares = document.createElement("div");
             gridSquares.className = (x + "," + y);
             gridSquares.id = "gridSquares";
@@ -21,6 +21,22 @@ function changeSquareColorMouseOver() {
     });
 }
 
-createGrid();
+const container = document.querySelector(".container");
+const body = document.querySelector("body");
+const btnGridSize = document.createElement("button");
+
+body.prepend(btnGridSize);
+
+btnGridSize.className = "btnGridSize"
+btnGridSize.textContent = "Choose Grid Size"
+
+btnGridSize.addEventListener("click", () =>{
+    let x = Number(prompt("choose how many rows of squares between 1 and 100", 16));
+    let y = Number(prompt("choose how many colloms of Sqares between 1 and 100", 16));
+    createGrid(x, y);
+});
+
+
+
 changeSquareColorMouseOver();
 
