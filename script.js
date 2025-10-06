@@ -46,5 +46,13 @@ btnGridSize.textContent = "Choose Grid Size"
 btnGridSize.addEventListener("click", () =>{
     let x = Number(prompt("choose how many rows of squares between 1 and 100", 16));
     let y = Number(prompt("choose how many colloms of Sqares between 1 and 100", 16));
-    createGrid(x, y);
+
+    if (x <= 100 && y <= 100
+        && x > 0 && y > 0
+    ){
+        createGrid(x, y);
+    }else{
+        alert("Please enter a value between 1 and 100")
+    }
+    
 });
